@@ -1,51 +1,40 @@
-# ecommerce-revenue-customer-analysis
-# E-commerce Data Analytics Dashboard | PostgreSQL & Power BI
+E-commerce Revenue Dashboard (Power BI)
 
-## Project Overview
-An end-to-end E-commerce Data Analytics project built using PostgreSQL and Power BI to analyze business performance, sales trends, customer behavior, product performance, delivery operations, and payment patterns.
+An interactive Power BI report analysing e-commerce sales, delivery, reviews, payments and sellers. Data is read from a PostgreSQL database (olist_db, table public.bi_fact_sales).
 
-## Tools & Technologies
-- PostgreSQL
-- SQL
-- Power BI
-- DAX
-- Power Query
+Screenshots
 
-## Project Workflow
-1. Imported raw e-commerce data into PostgreSQL.
-2. Created database tables and performed data validation.
-3. Cleaned and analyzed data using SQL queries.
-4. Optimized queries using indexes.
-5. Created analytical SQL views for reporting.
-6. Connected PostgreSQL with Power BI using DirectQuery.
-7. Developed interactive dashboards with KPIs, charts, filters, and drill-through analysis.
+Executive overview Delivery and logistics
 
-## Dashboard Pages
-- Business Overview
-- Sales Trends
-- Category & Product Analysis
-- Customer Growth & Geography
-- Delivery & Logistics
-- Reviews Analysis
-- Payments & Seller Analysis
+Report pages
+Page	What it shows
+Overview	Revenue, orders, customers, AOV, YoY %, on-time %, average rating, revenue trend, top categories
+Sales Trend	Rolling 30-day revenue, YTD, comparison with last year, category by year
+Category Performance	AOV vs orders, revenue share, top categories by revenue and rating
+Customer Geo	Top states and cities by revenue, state by category
+Delivery & Logistics	Late orders, late % by state, delivery days by category
+Reviews	Rating distribution, positive and negative %, rating for late vs on-time orders
+Payments	Payment type share, installments, payment value trend
+Sellers	Seller count, revenue per seller, top sellers
+Drill-through	Category-level detail view
+Data model
+bi_fact_sales: one fact table with order, item, customer, seller, delivery, review and payment fields
+DimDate: DAX calendar table, related on purchase_date
+Key measures (DAX)
+Revenue = sum of item price (excludes freight); GMV = Revenue + Freight
+AOV = Revenue / distinct orders
+Revenue YTD, Revenue LY, YoY %, Rolling 30D Revenue
+On-time %, Late %, Avg Delivery Days
+Positive Reviews % (score 4 or 5), Negative Reviews % (score 1 or 2)
+Tools
 
-## Key Business Metrics
-- Revenue
-- Total Orders
-- Total Customers
-- Average Order Value (AOV)
-- Payment Analysis
-- Product and Category Performance
-- Delivery Performance
+Power BI Desktop, DAX, Power Query, PostgreSQL
 
-## Key Learnings
-- Working with real-world e-commerce datasets.
-- Writing SQL queries for business analysis.
-- Creating analytical views in PostgreSQL.
-- Building interactive Power BI dashboards.
-- Converting raw data into meaningful business insights.
+How to run
+Load the data into PostgreSQL as database olist_db and create the public.bi_fact_sales table or view.
+Open Ecommerce_revenue.pbix in Power BI Desktop.
+The connection points to localhost:5433. Change it under Transform data → Data source settings if yours differs.
+Click Refresh. The .pbix in this repository does not include the fact table rows.
+Author
 
-## Author
-**Arjun**
-
-[GitHub](https://github.com/Arjun8595) | [LinkedIn](https://www.linkedin.com/in/arjun9755/)
+Arjun: GitHub · LinkedIn · Portfolio
